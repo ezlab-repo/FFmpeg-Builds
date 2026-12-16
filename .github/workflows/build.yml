@@ -20,12 +20,13 @@ on:
 
 env:
   DOCKER_BUILDKIT: 1
-  # ezLab: FFmpeg upstream 회귀 회피용 commit pin (본 브랜치 ezCam_FFmpegBuild 한정)
-  # 회귀 내용: --disable-decoder=hevc + --disable-parser=hevc 조합에서
+  # ezLab: pin(30595cbc5d) 위에 gfxcapture 수정 5건만 체리픽한 ezlab-repo/FFmpeg 사용.
+  # pin 사유: --disable-decoder=hevc + --disable-parser=hevc 조합에서
   # libavcodec/hevc/parse.o의 ff_hevc_decode_nal_sei 미해결 link error 발생.
-  # 5/27 master 빌드(93ca648, success) 시점의 FFmpeg upstream HEAD로 고정.
-  # 향후 upstream에서 회귀 해결되면 본 줄 제거하여 master HEAD 추격 복귀.
-  GIT_BRANCH_OVERRIDE: 30595cbc5db6b8443625747a9ce914aacd65492b
+  # base 는 그대로라 위 회귀는 계속 회피된다. 체리픽분은 창 녹화(gfxcapture) 한정:
+  # 정지 화면에서 프레임이 안 나와 전체 muxing 이 멈추는 문제(dup_frames) 등.
+  FFMPEG_REPO_OVERRIDE: https://github.com/ezlab-repo/FFmpeg.git
+  GIT_BRANCH_OVERRIDE: ezcam-gfxcapture-v2
 
 # ezLab: explicit permissions for forked repo
 # - contents: write — required for gh release create / tag push in publish_release job
